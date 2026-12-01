@@ -75,8 +75,8 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build docker image
-        run: docker build -t ghcr.io/andreeus3/user-service:${{ github.sha }} .
+        run: docker build -t ghcr.io/andreeus3/user-service:latest .
 
       - name: Publish Docker Image
-        run: docker push ghcr.io/andreeus3/user-service:${{ github.sha }}
+        run: docker push ghcr.io/andreeus3/user-service:latest
 

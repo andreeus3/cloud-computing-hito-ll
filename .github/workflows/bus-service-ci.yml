@@ -37,3 +37,46 @@ jobs:
 
       - name: Run unit tests
         run: mvn -B test
+
+  build-and-deploy:
+    needs: unit-tests
+    #if: github.ref== 'refs/heads/main'
+
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: docker-example/BusService
+
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: docker-example/BusService/pom.xml
+
+      - name: Generate JAR
+        run: mvn -B clean package -DskipTests
+
+      - name: Login to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build docker image
+        run: docker build -t ghcr.io/andreeus3/bus-service:latest .
+
+      - name: Publish Docker Image
+        run: docker push ghcr.io/andreeus3/bus-service:latest
+
