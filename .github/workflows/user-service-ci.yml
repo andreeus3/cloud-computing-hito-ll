@@ -23,10 +23,6 @@ jobs:
       run:
         working-directory: docker-example/UserService
 
-    permissions:
-      contents: read
-      packages: write
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
@@ -51,6 +47,10 @@ jobs:
     defaults:
       run:
         working-directory: docker-example/UserService
+
+    permissions:
+      contents: read
+      packages: write
 
     steps:
       - name: Checkout repository
